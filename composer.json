@@ -1,0 +1,30 @@
+{
+    "name": "usezend/zend-php",
+    "description": "PHP client for the Zend messaging platform: SMS, WhatsApp, email and voice.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["zend", "sms", "whatsapp", "email", "voice", "messaging"],
+    "homepage": "https://tryzend.com/docs",
+    "require": {
+        "php": ">=8.1",
+        "ext-curl": "*",
+        "ext-json": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5",
+        "phpstan/phpstan": "^2.1"
+    },
+    "autoload": {
+        "psr-4": { "UseZend\\": "src/" }
+    },
+    "autoload-dev": {
+        "psr-4": { "UseZend\\Tests\\": "tests/" }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

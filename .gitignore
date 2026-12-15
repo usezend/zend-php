@@ -1,0 +1,7 @@
+/vendor/
+composer.lock
+.phpunit.cache/
+.DS_Store
+
+# Local planning/design docs (kept out of the public repo)
+/docs/
