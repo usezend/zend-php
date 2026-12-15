@@ -1,6 +1,6 @@
 # zend-php
 
-PHP client for the [Zend](https://tryzend.dev) messaging platform. Send SMS, WhatsApp, email, and voice messages — and read message templates — from a single client.
+PHP client for the [Zend](https://tryzend.dev) messaging platform. Send SMS, WhatsApp, email, and voice messages, and read message templates, from a single client.
 
 📚 **[Read the docs →](https://tryzend.com/docs)**
 
@@ -26,7 +26,7 @@ The API key falls back to the `ZEND_API_KEY` environment variable:
 $zend = new Zend();
 ```
 
-Override the base URL (e.g. staging) or the request timeout — or set `ZEND_BASE_URL`:
+Override the base URL (e.g. staging) or the request timeout, or set `ZEND_BASE_URL`:
 
 ```php
 $zend = new Zend('sent_live_...', [
@@ -38,7 +38,7 @@ $zend = new Zend('sent_live_...', [
 
 `baseUrl` defaults to `https://api.tryzend.com`, and `timeout` defaults to 30 seconds.
 
-Parameters are plain arrays with camelCase keys, matching the other Zend SDKs. Every method returns the response as an associative array (camelCase keys) and throws a `ZendException` on failure — see [Errors](#errors).
+Parameters are plain arrays with camelCase keys, matching the other Zend SDKs. Every method returns the response as an associative array (camelCase keys) and throws a `ZendException` on failure. See [Errors](#errors).
 
 ## Send SMS / WhatsApp
 
@@ -70,7 +70,7 @@ $zend->messages->send([
 ]);
 ```
 
-`templateParams` keys are sent exactly as you write them — they're your template's variable names.
+`templateParams` keys are sent exactly as you write them, since they're your template's variable names.
 
 > Media (images, documents) on WhatsApp is defined in the approved template itself, not passed at send time.
 
@@ -182,7 +182,7 @@ echo $template['name'];
 
 ## Errors
 
-Every method throws `UseZend\ZendException` on failure — API errors, timeouts and network failures alike:
+Every method throws `UseZend\ZendException` on failure: API errors, timeouts and network failures alike.
 
 ```php
 use UseZend\ZendException;
