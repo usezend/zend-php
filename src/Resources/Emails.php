@@ -14,6 +14,8 @@ use UseZend\ZendException;
  * @phpstan-type SendEmailParams array{
  *     from: string,
  *     to: string,
+ *     cc?: string|list<string>,
+ *     bcc?: string|list<string>,
  *     subject: string,
  *     html: string,
  *     text?: string,
@@ -29,7 +31,8 @@ final class Emails
     /**
      * Send an email. Each attachment takes either `content` (the raw file
      * bytes) or `path` (a local file to read); the SDK base64-encodes it. At
-     * most 10 attachments, 7 MB total (enforced server-side).
+     * most 10 attachments, 7 MB total, and 50 recipients across `to`, `cc` and
+     * `bcc` (enforced server-side).
      *
      * @param SendEmailParams $params
      * @return array<string, mixed>

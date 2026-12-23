@@ -104,6 +104,24 @@ final class ResourcesTest extends TestCase
         ], $this->http->lastJson()['attachments']);
     }
 
+    public function testEmailsSendCcAndBcc(): void
+    {
+        $this->http->respond(201, ['id' => 'e1', 'cc' => ['c@y.test', 'd@y.test'], 'bcc' => ['e@y.test']]);
+
+        $email = $this->zend->emails->send([
+            'from' => 'a@x.test',
+            'to' => 'b@y.test',
+            'cc' => ['c@y.test', 'd@y.test'],
+            'bcc' => 'e@y.test',
+            'subject' => 's',
+            'html' => 'h',
+        ]);
+
+        self::assertSame(['c@y.test', 'd@y.test'], $this->http->lastJson()['cc']);
+        self::assertSame('e@y.test', $this->http->lastJson()['bcc']);
+        self::assertSame(['c@y.test', 'd@y.test'], $email['cc']);
+    }
+
     public function testEmailAttachmentWithoutContentFails(): void
     {
         $this->expectException(ZendException::class);

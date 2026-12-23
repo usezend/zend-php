@@ -122,6 +122,19 @@ $zend->emails->send([
 
 Limits: at most 10 attachments, 7 MB total.
 
+Copy other people with `cc` and `bcc` (at most 50 recipients per email):
+
+```php
+$zend->emails->send([
+    'from' => 'you@example.com',
+    'to' => 'user@gmail.com',
+    'cc' => ['manager@example.com', 'accounts@example.com'],
+    'bcc' => 'records@example.com',
+    'subject' => 'Your invoice',
+    'html' => '<p>Your invoice is ready.</p>',
+]);
+```
+
 Other `emails` methods: `get($id)`, `list(['limit' => ..., 'offset' => ...])`.
 
 ## Send Voice
